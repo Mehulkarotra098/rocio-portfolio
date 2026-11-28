@@ -1,5 +1,5 @@
-// All media is Rocío's own, served from her Canva site. To self-host: run `node fetch-media.mjs` on a computer with internet
-// and set BASE to './media/'.
+// All media is Rocío's own, from her Canva site, self-hosted in ./media (built by tools/media.mjs; see README).
+// BASE is only the fallback for any file missing from the manifest.
 window.BASE = 'https://rosioailen.my.canva.site/_assets/';
 window.WORK = [
   { k: 'moda', es: 'Moda', en: 'Fashion', brands: ['Lulu Martins', 'Mercado Libre Moda', 'Viamo', 'Adidas'],
@@ -12,7 +12,7 @@ window.WORK = [
     v: ['d45dbb3e77d67232ccb18a2207b3484b', '2226ae91978df7fc42dd9386aca50e57', '79d978d593c6ceacf56a4d8632997cef', '887ccc78c5455c619a4641e7ca1ce34d'] },
   { k: 'beauty', es: 'Beauty', en: 'Beauty', brands: ['FarmaOnline', 'Marc Jacobs', 'Cher Beauty', 'Adermicina'],
     v: ['910fc93c3149e99c10f12a4b22a7fabf', 'b287c60bfe3f4ffc4d4c7c1446befabf', '3a6d8a5299d8020eee1f9ce26717480a', '8847924082d54ac1db6ce58ed3a2d87e'] },
-  { k: 'life', es: 'Lifestyle', en: 'Lifestyle', brands: ['Dove', 'PedidosYa', 'Instax', 'Filgo', 'Todomoda', 'Casa Gourmet', 'Plusbelle', 'Musimundo', 'DIA'],
+  { k: 'life', es: 'Lifestyle', en: 'Lifestyle', brands: ['Dove', 'PedidosYa', 'Instax', 'Filgo', 'Todomoda', 'Casa Gourmet', 'Plusbelle', 'Familia', 'Musimundo', 'DIA'],
     v: ['d317258c909915d214c164e3911606b7', 'b66a790fcc3dca092dd864faaa14eccf', 'a287f391def7db30a118f91e20b57eea', 'cffd5e8f6343ca1f67c47484056b17d1', 'bf7debece94ed7f55329d87b234630c4', 'e48eab0d55e296084679ba5cad6b8e3a', '71983a6e1a02813324f57d585c3a70c8'], stills: ['video/87f6a32914d0a409002a71bb9ec40008.jpg', 'video/2fbcebca3fbf66523147fec50dbca2fe.jpg'] },
   { k: 'hogar', es: 'Hogar', en: 'Home', brands: ['Moulinex', 'Cif'],
     v: ['c0bbf809996ef6b2cb4180dc3eb6b133', '231f64c1f2536ca804779d0b22cd93ed', 'a7b0df7cf57c10c87170af92a48fb201'], stills: ['video/490ed375c3fa2d0ea45fc3efa51fa32c.jpg'] },
