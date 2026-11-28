@@ -17,11 +17,11 @@
 1. Instagram facts: followers, average views, best-performing reels and any brand results. Real numbers are the strongest client magnet; the site has none yet. (Instagram can't be read from this machine.)
 2. Rights holder for image metadata (EXIF/XMP licence fields): "Rocío Ramírez"?
 3. A WhatsApp number or booking link for brands?
-4. A custom domain (e.g. rocioramirez.com) instead of github.io?
+4. ~~Custom domain~~ Done: https://rosioailen.me (GoDaddy DNS points at GitHub Pages; github.io redirects there).
 
 # Custom domain + SEO / AEO / GEO (28 Nov 2026, branch `custom-domain`)
 
-- **Domain.** rosioailen.me (GoDaddy). Canonical, share, schema and sitemap URLs all point at it; CNAME file added. Needs the GitHub Pages DNS records at GoDaddy before it goes live.
+- **Domain.** rosioailen.me (GoDaddy). Canonical, share, schema and sitemap URLs all point at it; CNAME file added. GoDaddy DNS points at GitHub Pages (4 A + 4 AAAA records, www as a CNAME).
 - **English page at /en** (en.html, generated). Brands that search in English ("Spanish UGC creator", "UGC creator Argentina") now have a real English page to land on, linked to the Spanish one with hreflang. The root still switches to English in place for non-Spanish visitors, but crawlers always get each page's own language.
 - **FAQ section** ("Lo que las marcas suelen preguntar" / "What brands usually ask"), above Contact: what UGC is and what she makes, English, the 30 brands by category, where she is, background and kit, how to start. Only facts from her Canva site. AI assistants and Google quote answers like these.
 - **Structured data.** Person (job, languages, skills, UBA, Buenos Aires, contact point for brand partnerships, her four services, socials), ProfilePage, WebSite and FAQPage, in both languages.
