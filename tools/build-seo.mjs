@@ -12,18 +12,19 @@ const SITE = 'https://rosioailen.me/';
 const URL = { es: SITE, en: SITE + 'en' };
 const TODAY = new Date().toISOString().slice(0, 10);
 const IMG = (id, w) => `${SITE}media/p/${id}-${w}.webp`;
-const HERO = { url: IMG('b9fa7bd6a1a314375e7580733694879d', 1536), width: 1536, height: 2048 };
+const HERO = { url: IMG('466e58814dd07092940a8179eadc8c33', 1536), width: 1536, height: 2048 }; // her face, smiling (also the centre of the share image)
+const SHARE_V = 2; // bump when og*.jpg change, so WhatsApp / Facebook fetch the new image
 const SAME_AS = ['https://www.instagram.com/rochyailen/', 'https://www.tiktok.com/@rosioailen', 'https://www.youtube.com/@rosioailen', 'https://rosioailen.my.canva.site/'];
 const EMAIL = 'rochiaramirez@gmail.com';
 
 const T = {
   es: {
-    locale: 'es_AR', alt: 'en_US', inLanguage: 'es-AR',
+    locale: 'es_AR', alt: 'en_US', inLanguage: 'es-AR', og: 'og.jpg',
     title: 'Rocío Ramírez · Creadora de contenido UGC en Argentina',
     desc: 'Creadora de contenido UGC en Buenos Aires, Argentina: videos y fotos de moda, viajes, beauty, lifestyle, tech y hogar, en español e inglés. 30 marcas, de Adidas, Dove y Marc Jacobs a BBVA y Mercado Libre.',
     ogDesc: 'Videos y fotos UGC de moda, viajes, beauty y lifestyle desde Buenos Aires, en español e inglés.',
     twDesc: 'Creadora UGC en Buenos Aires, en español e inglés. Adidas, Dove, Marc Jacobs, BBVA, Mercado Libre y más.',
-    ogAlt: 'Rocío Ramírez frente a un lago, bajo una glicina',
+    ogAlt: 'Rocío Ramírez, creadora de contenido UGC, sonriendo en un café. Moda, viajes, beauty y lifestyle; 30 marcas.',
     job: 'Creadora de contenido UGC',
     person: 'Creadora de contenido UGC en Capital Federal, Buenos Aires, Argentina. Hace videos UGC, fotos y storytelling de moda, viajes, beauty, lifestyle, tech y hogar, en español e inglés, para 30 marcas como Adidas, Dove, Marc Jacobs, BBVA y Mercado Libre. Diseñadora audiovisual de la UBA, con más de 3 años creando UGC.',
     knows: ['Contenido UGC', 'Videos UGC', 'Storytelling', 'Contenido de moda', 'Contenido de viajes', 'Contenido de beauty', 'Contenido de lifestyle', 'Contenido de tech', 'Contenido de hogar', 'Diseño audiovisual', 'TikTok', 'Instagram Reels', 'YouTube Shorts'],
@@ -32,12 +33,12 @@ const T = {
     lang: [['Español', 'es'], ['Inglés', 'en']],
   },
   en: {
-    locale: 'en_US', alt: 'es_AR', inLanguage: 'en',
+    locale: 'en_US', alt: 'es_AR', inLanguage: 'en', og: 'og-en.jpg',
     title: 'Rocío Ramírez · Spanish & English UGC Creator, Argentina',
     desc: 'UGC creator in Buenos Aires, Argentina, making videos and photos in Spanish and English: fashion, travel, beauty, lifestyle, tech and home. 30 brands, from Adidas, Dove and Marc Jacobs to BBVA and Mercado Libre.',
     ogDesc: 'Spanish and English UGC videos and photos from Buenos Aires: fashion, travel, beauty and lifestyle.',
     twDesc: 'UGC creator in Buenos Aires, in Spanish and English. Adidas, Dove, Marc Jacobs, BBVA, Mercado Libre and more.',
-    ogAlt: 'Rocío Ramírez by a lake, under a wisteria',
+    ogAlt: 'Rocío Ramírez, UGC content creator, smiling in a café. Fashion, travel, beauty and lifestyle; 30 brands.',
     job: 'UGC content creator',
     person: 'UGC content creator in Capital Federal, Buenos Aires, Argentina. She makes UGC videos, photos and storytelling for fashion, travel, beauty, lifestyle, tech and home brands, in Spanish and English, and has created content for 30 brands including Adidas, Dove, Marc Jacobs, BBVA and Mercado Libre. Audiovisual designer from the University of Buenos Aires (UBA), creating UGC for over 3 years.',
     knows: ['UGC content', 'UGC videos', 'Storytelling', 'Fashion content', 'Travel content', 'Beauty content', 'Lifestyle content', 'Tech content', 'Home content', 'Audiovisual design', 'TikTok', 'Instagram Reels', 'YouTube Shorts'],
@@ -126,13 +127,15 @@ function head(l, qa) {
 <meta property="og:description" content="${esc(t.ogDesc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="${t.locale}"><meta property="og:locale:alternate" content="${t.alt}">
-<meta property="og:image" content="${SITE}og.jpg">
+<meta property="og:image" content="${SITE}${t.og}?v=${SHARE_V}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(t.ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(t.title)}">
 <meta name="twitter:description" content="${esc(t.twDesc)}">
-<meta name="twitter:image" content="${SITE}og.jpg">
+<meta name="twitter:image" content="${SITE}${t.og}?v=${SHARE_V}">
+<meta name="twitter:image:alt" content="${esc(t.ogAlt)}">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <script type="application/ld+json">${ld}</script>
 <!-- seo:end -->`;

@@ -11,7 +11,7 @@ Static site (index.html, style.css, main.js, media.js, media/). Published by Git
 | `media/i/` | poster for each video = its first frame, AVIF + WebP | the loop starts without a jump |
 | `media/p/` | photos as AVIF + WebP at widths up to the largest Canva copy (SCREEN_3X), never upscaled | sharp on retina screens |
 | `media/manifest.js` | sizes, durations and colours, read by main.js | |
-| `og.jpg` | share image, 1200×630 | |
+| `og.jpg`, `og-en.jpg` | share banners, 1200×630 (Spanish / English): her face and name fill the middle square, so WhatsApp’s square crop works too | built by `node tools/share-image.mjs`; bump `SHARE_V` in tools/build-seo.mjs after a change |
 
 To rebuild (needs Python, Node, sharp and ffmpeg):
 
