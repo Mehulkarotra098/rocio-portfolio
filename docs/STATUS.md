@@ -17,4 +17,4 @@
 1. Instagram facts: followers, average views, best-performing reels and any brand results. Real numbers are the strongest client magnet; the site has none yet. (Instagram can't be read from this machine.)
 2. Rights holder for image metadata (EXIF/XMP licence fields): "Rocío Ramírez"?
 3. A WhatsApp number or booking link for brands?
-4. A custom domain (e.g. rocioramirez.com) instead of github.io?
+4. ~~Custom domain~~ Done: https://rosioailen.me (GoDaddy DNS points at GitHub Pages; github.io redirects there).
