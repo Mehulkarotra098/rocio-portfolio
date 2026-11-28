@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mehulkarotra098.github.io/rocio-portfolio/sitemap.xml
