@@ -123,7 +123,7 @@ html.menu-open .menu__links li:nth-child(4) a { transition-delay: 0.15s; } html.
 .vf__c:nth-of-type(3), .vf__c:nth-of-type(4) { display: none; }
 .vf__grid { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 33.2%, rgba(255,255,255,.25) 33.3% 33.5%, transparent 33.6% 66.5%, rgba(255,255,255,.25) 66.6% 66.8%, transparent 66.9%), linear-gradient(transparent 33.2%, rgba(255,255,255,.25) 33.3% 33.5%, transparent 33.6% 66.5%, rgba(255,255,255,.25) 66.6% 66.8%, transparent 66.9%); opacity: 0.6; }
 .hero__name { position: relative; z-index: 4; text-align: center; pointer-events: none; }
-.hero__first { display: block; font: italic 400 clamp(5rem, min(21vw, 36vh), 21rem)/0.82 var(--serif); letter-spacing: -0.04em; color: var(--paper); text-shadow: 0 2px 40px rgba(43, 29, 22, 0.25); padding: 0 0.06em; }
+.hero__first { display: block; font: italic 400 clamp(5.5rem, 21vw, 21rem)/0.82 var(--serif); letter-spacing: -0.04em; color: var(--paper); text-shadow: 0 2px 40px rgba(43, 29, 22, 0.25); }
 .hero__first .ch { display: inline-block; }
 .hero__last { display: block; font: 500 clamp(0.9rem, 1.6vw, 1.3rem)/1 var(--sans); letter-spacing: 0.6em; text-transform: uppercase; margin-top: 18px; padding-left: 0.6em; color: var(--paper); text-shadow: 0 1px 14px rgba(43, 29, 22, 0.5); }
 .hero__meta { position: absolute; left: clamp(16px, 4vw, 48px); bottom: clamp(20px, 5vh, 56px); z-index: 3; display: grid; gap: 2px;
