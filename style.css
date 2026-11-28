@@ -464,3 +464,13 @@ html.is-viewing, html.is-viewing body { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) { .dot, .marq__row, .hero__scroll i { animation-duration: 3s; } }
+
+/* Phones and tablets: Bodoni Moda's hairlines get thinner as the optical size grows and vanish on phone screens
+   ("I'm", the A in UBA, the + of +3). Use the sturdier small-size drawing there; the desktop look is unchanged.
+   The giant hero and loader names keep their own drawing (their hairlines are thick enough at that size). */
+@media (max-width: 820px) {
+  /* the font shorthand on each style resets this setting, so it is set on the elements themselves */
+  * { font-variation-settings: 'opsz' 6 !important; }
+  .work__title, .work__title *, .contact__big, .contact__big *, .foot__name b, .brands__head b, .marq__row span { font-variation-settings: 'opsz' 14 !important; }
+  .hero__first, .loader__name, .loader__name * { font-variation-settings: normal !important; }
+}
