@@ -219,3 +219,22 @@ section { position: relative; }
 @media (prefers-reduced-motion: reduce) { .dot, .marq__row, .hero__scroll i { animation: none; } }
 @media (min-width: 821px) { .work__pin { height: 100svh; display: flex; align-items: center; padding: 0; } }
 .photos__head { display: block; }
+
+/* overlap fixes (28 Nov) */
+.hero__meta { background: color-mix(in srgb, var(--cream) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 14px 18px; border-radius: 18px; max-width: min(92vw, 420px); }
+.sticker--hola { left: auto; right: clamp(20px, 8vw, 140px); top: auto; bottom: clamp(120px, 22vh, 220px); z-index: 5; }
+.hero__name { z-index: 4; }
+.chap__label { min-width: 0; }
+.chap__label h3 { font-size: clamp(2.2rem, 3.4vw, 3.6rem); overflow-wrap: anywhere; }
+@media (min-width: 821px) { .chap { gap: clamp(18px, 2vw, 28px); } .chap__label { width: clamp(240px, 21vw, 300px); padding-right: 12px; } }
+@media (max-width: 720px) {
+  .hero { padding-bottom: 150px; }
+  .hero__cards { top: -8vh; }
+  .card { width: 40vw; }
+  .card--l { translate: -70% -14%; } .card--r { translate: 70% 18%; }
+  .hero__meta { left: 12px; right: 12px; bottom: 14px; max-width: none; }
+  .stamp { top: 76px; right: 10px; width: 84px; }
+  .sticker--hola { right: 16px; bottom: 170px; }
+  .contact__links { display: grid; grid-template-columns: 1fr 1fr; }
+  .sticker--sign { position: static; display: block; text-align: right; margin-top: 30px; }
+}
