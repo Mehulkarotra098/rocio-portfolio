@@ -204,12 +204,13 @@
   /* ---------- split the about line into words ---------- */
   const big = $('[data-split]');
   const split = () => { big.innerHTML = big.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' '); };
-  big.dataset.es = big.textContent.trim(); split();
+  if (!big.dataset.es) big.dataset.es = big.textContent.trim(); split();
 
-  /* ---------- language: Spanish for Spanish browsers, English for everyone else; ?lang= and the switch override ---------- */
+  /* ---------- language: / is Spanish, /en is English (built by tools/build-seo.mjs, which keeps the Spanish in data-es).
+     On / a non-Spanish browser switches to English in place; crawlers always get the page's own language. ?lang= and the switch override. ---------- */
   $$('[data-en]').forEach((e) => { if (!e.dataset.es) e.dataset.es = e.innerHTML; });
-  $$('[data-en-aria]').forEach((e) => { e.dataset.esAria = e.getAttribute('aria-label'); });
-  $$('[data-en-ph]').forEach((e) => { e.dataset.esPh = e.placeholder; });
+  $$('[data-en-aria]').forEach((e) => { if (!e.dataset.esAria) e.dataset.esAria = e.getAttribute('aria-label'); });
+  $$('[data-en-ph]').forEach((e) => { if (!e.dataset.esPh) e.dataset.esPh = e.placeholder; });
   function setLang(l, user) {
     lang = l; document.documentElement.lang = l === 'en' ? 'en' : 'es';
     $$('.nav__lang span').forEach((s, i) => s.classList.toggle('is-on', (i === 1) === (l === 'en')));
@@ -217,12 +218,17 @@
     $$('[data-en]').forEach((e) => { e.innerHTML = l === 'en' ? e.dataset.en : e.dataset.es; });
     $$('[data-en-aria]').forEach((e) => e.setAttribute('aria-label', l === 'en' ? e.dataset.enAria : e.dataset.esAria));
     $$('[data-en-ph]').forEach((e) => { e.placeholder = l === 'en' ? e.dataset.enPh : e.dataset.esPh; });
-    document.title = l === 'en' ? 'Rocío Ramírez · UGC content creator' : 'Rocío Ramírez · Creadora de contenido UGC';
+    document.title = l === 'en' ? 'Rocío Ramírez · Spanish & English UGC Creator, Argentina' : 'Rocío Ramírez · Creadora de contenido UGC en Argentina';
     split(); if (user) store.set('rr-lang', l);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
-  const want = qs.get('lang') || store.get('rr-lang') || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
-  if (want === 'en') setLang('en');
+  const pageLang = document.documentElement.lang.startsWith('en') ? 'en' : 'es';
+  const bot = /bot|crawl|spider|slurp|facebookexternalhit|preview/i.test(navigator.userAgent);
+  const browserLang = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+  const want = qs.get('lang') || store.get('rr-lang') || (bot || pageLang === 'en' ? pageLang : browserLang);
+  if (want === 'en' || pageLang === 'en') setLang(want);
+  // FAQ answers change the page height: re-measure the scroll scenes
+  $$('.faq__q').forEach((d) => d.addEventListener('toggle', () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }));
   $$('.nav__lang').forEach((b) => b.addEventListener('click', () => setLang(lang === 'es' ? 'en' : 'es', true)));
 
   /* ---------- copy email ---------- */
@@ -290,7 +296,7 @@
     document.addEventListener('pointerover', (e) => {
       const t = e.target;
       const media = t.closest('button.clip, .plat__screen');
-      const link = !media && t.closest('a, button, label, .contact__mail');
+      const link = !media && t.closest('a, button, label, summary, .contact__mail');
       cur.classList.toggle('is-media', !!media); cur.classList.toggle('is-link', !!link);
       cur.classList.toggle('is-dark', !!t.closest('[data-theme="dark"], .plat--tt, .viewer, .menu'));
       if (media) lbl.textContent = media.matches('.clip') ? T('Ver', 'Watch') : T('Abrir', 'Open');

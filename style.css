@@ -316,6 +316,21 @@ html.menu-open .menu__links li:nth-child(4) a { transition-delay: 0.15s; } html.
 .kit__tags li:nth-child(5n+3) { background: var(--blush); border-color: transparent; }
 @media (max-width: 820px) { .kit { grid-template-columns: 1fr; } }
 
+/* FAQ: what brands ask */
+.faq { padding: clamp(80px, 11vw, 150px) var(--gut); background: var(--paper); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.faq__head { position: sticky; top: 120px; }
+.faq__list { border-top: 1px solid var(--line); }
+.faq__q { border-bottom: 1px solid var(--line); }
+.faq__q summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0; font: italic 400 clamp(1.35rem, 2.2vw, 1.9rem)/1.15 var(--serif); }
+.faq__q summary::-webkit-details-marker { display: none; }
+.faq__q summary::after { content: '+'; flex: none; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--cocoa); border-radius: 50%; font: 400 1.5rem/1 var(--sans); transition: rotate 0.35s ease, background-color 0.35s ease, color 0.35s ease; }
+.faq__q[open] summary::after { rotate: 45deg; background: var(--cocoa); color: var(--paper); }
+.faq__q summary:focus-visible { outline: 2px solid var(--rec); outline-offset: 4px; border-radius: 6px; }
+.faq__a { padding: 0 62px 28px 0; color: var(--cocoa-2); max-width: 40em; text-wrap: pretty; }
+.faq__a p + p { margin-top: 8px; }
+.faq__brands b { font-weight: 600; color: var(--cocoa); margin-right: 6px; }
+@media (max-width: 820px) { .faq { grid-template-columns: 1fr; } .faq__head { position: static; } .faq__a { padding-right: 0; } }
+
 /* ---------- contact + brief ---------- */
 .contact { padding: clamp(100px, 14vw, 190px) var(--gut) clamp(80px, 10vw, 140px); background: var(--blush); border-radius: 40px 40px 0 0; overflow: hidden; }
 .contact__big { font: 400 clamp(3.2rem, min(11vw, 20vh), 10.5rem)/0.92 var(--serif); letter-spacing: -0.04em; margin-top: 24px; }
@@ -402,7 +417,7 @@ html.menu-open .menu__links li:nth-child(4) a { transition-delay: 0.15s; } html.
 .cursor.is-down .cursor__vf { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 .cursor.is-hidden { opacity: 0; }
 @media (hover: none), (pointer: coarse) { .cursor { display: none; } }
-@media (hover: hover) and (pointer: fine) { html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor label { cursor: none; } html.has-cursor input[type="text"] { cursor: text; } }
+@media (hover: hover) and (pointer: fine) { html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor label, html.has-cursor summary { cursor: none; } html.has-cursor input[type="text"] { cursor: text; } }
 
 /* ---------- full-screen viewer ---------- */
 html.is-viewing, html.is-viewing body { overflow: hidden; }
