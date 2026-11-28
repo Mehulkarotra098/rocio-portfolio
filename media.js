@@ -1,5 +1,17 @@
-// Every photo and video is Rocío's own, from her portfolio, re-encoded for the web: media/v/<id>.mp4 (+ .jpg first frame), media/p/<id>.webp.
-window.BASE = 'media/';
+// Every photo and video is Rocío's own, from her portfolio. Until the re-encoded copies are in media/ (SELF = true),
+// they load from her Canva site at original quality.
+window.SELF = false;
+(() => {
+  const C = 'https://rosioailen.my.canva.site/_assets/';
+  const PNG = new Set(['70e2f651d104be8d99e285ae268bb34d', 'b6f04ce6744aa0b007fc0c2cb2824031', '78b5f14df32487f4f5f0ac1126e516d3', '3377016af2d7bf32491bf58d266abfa9', 'e964fcd38add1a2174063a8b72f82e31',
+    '85ad04fdda2a6c6c49adf316ec14620c', '810d0ed6029894ab5681eee320e7a0a6', 'cbf40b51d3ee4a98c6c1ffef26118e2b', 'ce7a2a21d6b1f70c67ddb83fe5be1980']);
+  const STILL = new Set(['3037cabd100c1117146d5d392aca9cba', '87f6a32914d0a409002a71bb9ec40008', '2fbcebca3fbf66523147fec50dbca2fe', '490ed375c3fa2d0ea45fc3efa51fa32c', '8c27d1e0b257809fb30e96c2f1023146']);
+  window.MEDIA = {
+    vid: (id) => (SELF ? `media/v/${id}.mp4` : `${C}video/${id}.mp4`),
+    poster: (id) => (SELF ? `media/v/${id}.jpg` : ''),
+    img: (id) => (SELF ? `media/p/${id}.webp` : `${C}${STILL.has(id) ? 'video' : 'media'}/${id}.${PNG.has(id) ? 'png' : 'jpg'}`),
+  };
+})();
 window.STORY = [
   { p: 'b9fa7bd6a1a314375e7580733694879d', es: 'Viajes', en: 'Travel' },
   { v: 'dd4bdfd7fb80710dc5923432eeaae1d4', es: 'Moda', en: 'Fashion' },
