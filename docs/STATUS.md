@@ -18,3 +18,18 @@
 2. Rights holder for image metadata (EXIF/XMP licence fields): "Rocío Ramírez"?
 3. A WhatsApp number or booking link for brands?
 4. ~~Custom domain~~ Done: https://rosioailen.me (GoDaddy DNS points at GitHub Pages; github.io redirects there).
+
+# Custom domain + SEO / AEO / GEO (28 Nov 2026, branch `custom-domain`)
+
+- **Domain.** rosioailen.me (GoDaddy). Canonical, share, schema and sitemap URLs all point at it; CNAME file added. GoDaddy DNS points at GitHub Pages (4 A + 4 AAAA records, www as a CNAME).
+- **English page at /en** (en.html, generated). Brands that search in English ("Spanish UGC creator", "UGC creator Argentina") now have a real English page to land on, linked to the Spanish one with hreflang. The root still switches to English in place for non-Spanish visitors, but crawlers always get each page's own language.
+- **FAQ section** ("Lo que las marcas suelen preguntar" / "What brands usually ask"), above Contact: what UGC is and what she makes, English, the 30 brands by category, where she is, background and kit, how to start. Only facts from her Canva site. AI assistants and Google quote answers like these.
+- **Structured data.** Person (job, languages, skills, UBA, Buenos Aires, contact point for brand partnerships, her four services, socials), ProfilePage, WebSite and FAQPage, in both languages.
+- **sitemap.xml** with both languages and self-hosted images; **robots.txt** open to search engines and AI crawlers; **llms.txt**, a plain summary for AI assistants.
+- **Source of truth:** edit index.html (Spanish, with data-en for English), then run `node tools/build-seo.mjs`. It rewrites the head block, en.html, sitemap, robots and llms.txt. Never edit en.html by hand.
+
+## Off-site (what moves the needle most, needs Mehul / Rocío)
+1. Put https://rosioailen.me in her Instagram, TikTok and YouTube bios.
+2. Google Search Console: add a Domain property for rosioailen.me (verify with a TXT record at GoDaddy), submit sitemap.xml. Same in Bing Webmaster Tools (it feeds ChatGPT search and Copilot).
+3. Profiles on the UGC marketplaces brands search (e.g. Billo, Insense, JoinBrands, Collabstr), each linking to the site, with the same name, photo and one-line description.
+4. Real numbers (followers, views, results) would make the strongest FAQ and schema additions.

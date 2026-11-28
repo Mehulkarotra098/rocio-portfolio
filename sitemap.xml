@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://rosioailen.me/</loc>
     <lastmod>2026-11-28</lastmod>
-    <image:image><image:loc>https://rosioailen.my.canva.site/_assets/media/b9fa7bd6a1a314375e7580733694879d.jpg</image:loc></image:image>
-    <image:image><image:loc>https://rosioailen.my.canva.site/_assets/media/466e58814dd07092940a8179eadc8c33.jpg</image:loc></image:image>
-    <image:image><image:loc>https://rosioailen.my.canva.site/_assets/media/f415c4b0580e068a293f0aa3a5816722.jpg</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="es" href="https://rosioailen.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rosioailen.me/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rosioailen.me/"/>
+    <image:image><image:loc>https://rosioailen.me/media/p/b9fa7bd6a1a314375e7580733694879d-1536.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosioailen.me/media/p/466e58814dd07092940a8179eadc8c33-1536.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosioailen.me/media/p/f415c4b0580e068a293f0aa3a5816722-1536.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosioailen.me/media/p/9a855e58e692d4b5a17b55bd75042b40-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://rosioailen.me/en</loc>
+    <lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://rosioailen.me/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rosioailen.me/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rosioailen.me/"/>
+    <image:image><image:loc>https://rosioailen.me/media/p/b9fa7bd6a1a314375e7580733694879d-1536.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosioailen.me/media/p/466e58814dd07092940a8179eadc8c33-1536.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosioailen.me/media/p/f415c4b0580e068a293f0aa3a5816722-1536.webp</image:loc></image:image>
+    <image:image><image:loc>https://rosioailen.me/media/p/9a855e58e692d4b5a17b55bd75042b40-1600.webp</image:loc></image:image>
   </url>
 </urlset>
