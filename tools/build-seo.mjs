@@ -11,6 +11,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://rosioailen.me/';
 const URL = { es: SITE, en: SITE + 'en' };
 const TODAY = new Date().toISOString().slice(0, 10);
+// Structured data wants a full date and time (Search Console flags a plain date); Buenos Aires time, as she is there.
+
 const IMG = (id, w) => `${SITE}media/p/${id}-${w}.webp`;
 const HERO = { url: IMG('466e58814dd07092940a8179eadc8c33', 1536), width: 1536, height: 2048 }; // her face, smiling (also the centre of the share image)
 const SHARE_V = 2; // bump when og*.jpg change, so WhatsApp / Facebook fetch the new image
@@ -94,7 +96,7 @@ function head(l, qa) {
   const t = T[l], url = URL[l], id = (h) => SITE + h;
   const graph = [
     { '@type': 'WebSite', '@id': id('#website'), url: SITE, name: 'Rocío Ramírez', inLanguage: ['es-AR', 'en'], publisher: { '@id': id('#rocio') } },
-    { '@type': 'ProfilePage', '@id': url + '#webpage', url, name: t.title, description: t.desc, inLanguage: t.inLanguage, dateModified: TODAY,
+    { '@type': 'ProfilePage', '@id': url + '#webpage', url, name: t.title, description: t.desc, inLanguage: t.inLanguage, dateModified: TODAY + 'T00:00:00-03:00',
       isPartOf: { '@id': id('#website') }, about: { '@id': id('#rocio') }, mainEntity: { '@id': id('#rocio') },
       primaryImageOfPage: { '@type': 'ImageObject', ...HERO } },
     { '@type': 'Person', '@id': id('#rocio'), name: 'Rocío Ramírez', alternateName: ['rochyailen', 'rosioailen'], jobTitle: t.job, description: t.person,
