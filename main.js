@@ -218,7 +218,7 @@
     $$('[data-en]').forEach((e) => { e.innerHTML = l === 'en' ? e.dataset.en : e.dataset.es; });
     $$('[data-en-aria]').forEach((e) => e.setAttribute('aria-label', l === 'en' ? e.dataset.enAria : e.dataset.esAria));
     $$('[data-en-ph]').forEach((e) => { e.placeholder = l === 'en' ? e.dataset.enPh : e.dataset.esPh; });
-    document.title = l === 'en' ? 'Rocío Ramírez · Spanish & English UGC Creator, Argentina' : 'Rocío Ramírez · Creadora de contenido UGC en Argentina';
+    document.title = l === 'en' ? 'Rocío Ramírez · UGC Creator in Argentina | Spanish & English' : 'Rocío Ramírez · UGC Creator en Argentina | Creadora de contenido';
     split(); if (user) store.set('rr-lang', l);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }
