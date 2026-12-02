@@ -95,7 +95,7 @@ function faq(html) { // [{q, a}] read from the FAQ markup
 function head(l, qa) {
   const t = T[l], url = URL[l], id = (h) => SITE + h;
   const graph = [
-    { '@type': 'WebSite', '@id': id('#website'), url: SITE, name: 'Rocío Ramírez', inLanguage: ['es-AR', 'en'], publisher: { '@id': id('#rocio') } },
+    { '@type': 'WebSite', '@id': id('#website'), url: SITE, name: 'Rocío Ramírez', alternateName: ['Rocío Ramírez UGC', 'rosioailen'], inLanguage: ['es-AR', 'en'], publisher: { '@id': id('#rocio') } },
     { '@type': 'ProfilePage', '@id': url + '#webpage', url, name: t.title, description: t.desc, inLanguage: t.inLanguage, dateModified: TODAY + 'T00:00:00-03:00',
       isPartOf: { '@id': id('#website') }, about: { '@id': id('#rocio') }, mainEntity: { '@id': id('#rocio') },
       primaryImageOfPage: { '@type': 'ImageObject', ...HERO } },
@@ -138,6 +138,13 @@ function head(l, qa) {
 <meta name="twitter:description" content="${esc(t.twDesc)}">
 <meta name="twitter:image" content="${SITE}${t.og}?v=${SHARE_V}">
 <meta name="twitter:image:alt" content="${esc(t.ogAlt)}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/icon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <script type="application/ld+json">${ld}</script>
 <!-- seo:end -->`;
