@@ -14,10 +14,25 @@ const TODAY = new Date().toISOString().slice(0, 10);
 // Structured data wants a full date and time (Search Console flags a plain date); Buenos Aires time, as she is there.
 
 const IMG = (id, w) => `${SITE}media/p/${id}-${w}.webp`;
-const HERO = { url: IMG('466e58814dd07092940a8179eadc8c33', 1536), width: 1536, height: 2048 }; // her face, smiling (also the centre of the share image)
 const SHARE_V = 2; // bump when og*.jpg change, so WhatsApp / Facebook fetch the new image
 const SAME_AS = ['https://www.instagram.com/rochyailen/', 'https://www.tiktok.com/@rosioailen', 'https://www.youtube.com/@rosioailen', 'https://rosioailen.my.canva.site/'];
 const EMAIL = 'rochiaramirez@gmail.com';
+
+// ---- Her photos and videos, for Google Images (credit + how to license) and video results (2 Dec 2026) ----
+const MANIFEST = JSON.parse(((s) => s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1))(readFileSync(join(ROOT, 'media/manifest.js'), 'utf8')));
+const MEDIA_JS = readFileSync(join(ROOT, 'media.js'), 'utf8');
+// window.WORK / window.PHOTOS are plain literals: evaluate them in an empty scope
+const W = new Function('const window = {};' + MEDIA_JS + '; return window;')();
+const VIDEOS_LIVE = '2026-11-28T00:00:00-03:00'; // all 28 videos were first published on this site on 28 Nov 2026 (git history)
+const isoDur = (s) => { const t = Math.round(s); return `PT${Math.floor(t / 60) ? Math.floor(t / 60) + 'M' : ''}${t % 60}S`; };
+const big = (id) => { const m = MANIFEST.p[id]; const w = (m.ws || [m.w]).at(-1); return { url: IMG(id, w), width: w, height: Math.round(m.h * (w / m.w)) }; };
+// The four portraits in the hero and "about" (with their alt text from the page), then the 14 gallery photos.
+const PORTRAITS = ['b9fa7bd6a1a314375e7580733694879d', '466e58814dd07092940a8179eadc8c33', 'f415c4b0580e068a293f0aa3a5816722', '9a855e58e692d4b5a17b55bd75042b40'];
+const ALTS = { // the portraits' alt text on the page, and the same in English
+  es: ['Rocío sentada frente a un lago, bajo una glicina', 'Rocío sonriendo en un café, con una tetera naranja', 'Rocío con pañuelo y anteojos de sol frente a casas de colores junto al mar', 'Retrato de Rocío de cerca, con sombra rosa y pecas'],
+  en: ['Rocío sitting by a lake, under a wisteria', 'Rocío smiling in a café, with an orange teapot', 'Rocío in a headscarf and sunglasses by colourful houses on the sea', 'Close-up portrait of Rocío, with pink eyeshadow and freckles'],
+};
+const GALLERY = W.PHOTOS.map((s) => s.match(/([0-9a-f]{32})/)[1]).filter((id) => MANIFEST.p[id]);
 
 const T = {
   es: {
@@ -94,13 +109,30 @@ function faq(html) { // [{q, a}] read from the FAQ markup
 /* ---------- the head block ---------- */
 function head(l, qa) {
   const t = T[l], url = URL[l], id = (h) => SITE + h;
+  // Image metadata: who made it, the credit line, and where to ask about using it (her contact section).
+  const imgMeta = { creator: { '@id': id('#rocio') }, creditText: 'Rocío Ramírez', acquireLicensePage: url + '#contacto' };
+  const images = [...PORTRAITS, ...GALLERY].map((pid, i) => {
+    const b = big(pid);
+    return { '@type': 'ImageObject', '@id': url + '#img-' + pid.slice(0, 8), contentUrl: b.url, url: b.url, width: b.width, height: b.height,
+      ...(i < PORTRAITS.length && ALTS[l][i] ? { caption: ALTS[l][i] } : {}), ...imgMeta };
+  });
+  // Her UGC videos, one VideoObject each, named by category (the site groups them by category, not by brand).
+  const videos = W.WORK.flatMap((g) => g.v.filter((v) => MANIFEST.v[v]).map((v, n) => {
+    const m = MANIFEST.v[v], cat = g[l], brands = g.brands.join(', '), pw = (m.pw || [360]).at(-1);
+    return { '@type': 'VideoObject', '@id': url + '#video-' + v.slice(0, 8),
+      name: l === 'es' ? `Video UGC de ${cat.toLowerCase()} ${n + 1} · Rocío Ramírez` : `${cat} UGC video ${n + 1} · Rocío Ramírez`,
+      description: l === 'es' ? `Video UGC vertical de ${cat.toLowerCase()} creado por Rocío Ramírez, creadora de contenido en Buenos Aires. Su trabajo de ${cat.toLowerCase()} incluye marcas como ${brands}.`
+                              : `Vertical ${cat.toLowerCase()} UGC video by Rocío Ramírez, a content creator in Buenos Aires. Her ${cat.toLowerCase()} work includes brands such as ${brands}.`,
+      thumbnailUrl: `${SITE}media/i/${v}-${pw}.webp`, contentUrl: `${SITE}media/v/${v}.mp4`, uploadDate: VIDEOS_LIVE, duration: isoDur(m.d),
+      width: m.w, height: m.h, inLanguage: t.inLanguage, creator: { '@id': id('#rocio') }, isPartOf: { '@id': url + '#webpage' } };
+  }));
   const graph = [
     { '@type': 'WebSite', '@id': id('#website'), url: SITE, name: 'Rocío Ramírez', alternateName: ['Rocío Ramírez UGC', 'rosioailen'], inLanguage: ['es-AR', 'en'], publisher: { '@id': id('#rocio') } },
     { '@type': 'ProfilePage', '@id': url + '#webpage', url, name: t.title, description: t.desc, inLanguage: t.inLanguage, dateModified: TODAY + 'T00:00:00-03:00',
       isPartOf: { '@id': id('#website') }, about: { '@id': id('#rocio') }, mainEntity: { '@id': id('#rocio') },
-      primaryImageOfPage: { '@type': 'ImageObject', ...HERO } },
+      primaryImageOfPage: { '@id': url + '#img-466e5881' }, image: images.map((x) => ({ '@id': x['@id'] })), video: videos.map((x) => ({ '@id': x['@id'] })) },
     { '@type': 'Person', '@id': id('#rocio'), name: 'Rocío Ramírez', alternateName: ['rochyailen', 'rosioailen'], jobTitle: t.job, description: t.person,
-      url: SITE, email: 'mailto:' + EMAIL, image: { '@type': 'ImageObject', ...HERO },
+      url: SITE, email: 'mailto:' + EMAIL, image: { '@id': url + '#img-466e5881' },
       knowsLanguage: t.lang.map(([name, code]) => ({ '@type': 'Language', name, alternateName: code })), knowsAbout: t.knows,
       hasOccupation: { '@type': 'Occupation', name: t.job, occupationLocation: { '@type': 'City', name: 'Buenos Aires' } },
       alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad de Buenos Aires', alternateName: 'UBA' },
@@ -110,6 +142,7 @@ function head(l, qa) {
       sameAs: SAME_AS },
     { '@type': 'FAQPage', '@id': url + '#faq', url, inLanguage: t.inLanguage, isPartOf: { '@id': url + '#webpage' },
       mainEntity: qa.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    ...images, ...videos,
   ];
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
   return `<!-- seo:start (written by tools/build-seo.mjs: edit there) -->
@@ -165,7 +198,6 @@ en = en.replace(SEO, head('en', qa.en)).replace('<!doctype html>', '<!doctype ht
 writeFileSync(join(ROOT, 'index.html'), es);
 writeFileSync(join(ROOT, 'en.html'), en);
 
-const imgs = [['b9fa7bd6a1a314375e7580733694879d', 1536], ['466e58814dd07092940a8179eadc8c33', 1536], ['f415c4b0580e068a293f0aa3a5816722', 1536], ['9a855e58e692d4b5a17b55bd75042b40', 1600]];
 const alts = ['es', 'en'].map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${URL[l]}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${URL.es}"/>`;
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -173,7 +205,7 @@ ${['es', 'en'].map((l) => `  <url>
     <loc>${URL[l]}</loc>
     <lastmod>${TODAY}</lastmod>
 ${alts}
-${imgs.map(([i, w]) => `    <image:image><image:loc>${IMG(i, w)}</image:loc></image:image>`).join('\n')}
+${[...PORTRAITS, ...GALLERY].map((i) => `    <image:image><image:loc>${big(i).url}</image:loc></image:image>`).join('\n')}
   </url>`).join('\n')}
 </urlset>
 `);
