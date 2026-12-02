@@ -37,7 +37,7 @@ const GALLERY = W.PHOTOS.map((s) => s.match(/([0-9a-f]{32})/)[1]).filter((id) =>
 const T = {
   es: {
     locale: 'es_AR', alt: 'en_US', inLanguage: 'es-AR', og: 'og.jpg',
-    title: 'Rocío Ramírez · Creadora de contenido UGC en Argentina',
+    title: 'Rocío Ramírez · UGC Creator en Argentina | Creadora de contenido',
     desc: 'Creadora de contenido UGC en Buenos Aires, Argentina: videos y fotos de moda, viajes, beauty, lifestyle, tech y hogar, en español e inglés. 30 marcas, de Adidas, Dove y Marc Jacobs a BBVA y Mercado Libre.',
     ogDesc: 'Videos y fotos UGC de moda, viajes, beauty y lifestyle desde Buenos Aires, en español e inglés.',
     twDesc: 'Creadora UGC en Buenos Aires, en español e inglés. Adidas, Dove, Marc Jacobs, BBVA, Mercado Libre y más.',
@@ -51,7 +51,7 @@ const T = {
   },
   en: {
     locale: 'en_US', alt: 'es_AR', inLanguage: 'en', og: 'og-en.jpg',
-    title: 'Rocío Ramírez · Spanish & English UGC Creator, Argentina',
+    title: 'Rocío Ramírez · UGC Creator in Argentina | Spanish & English',
     desc: 'UGC creator in Buenos Aires, Argentina, making videos and photos in Spanish and English: fashion, travel, beauty, lifestyle, tech and home. 30 brands, from Adidas, Dove and Marc Jacobs to BBVA and Mercado Libre.',
     ogDesc: 'Spanish and English UGC videos and photos from Buenos Aires: fashion, travel, beauty and lifestyle.',
     twDesc: 'UGC creator in Buenos Aires, in Spanish and English. Adidas, Dove, Marc Jacobs, BBVA, Mercado Libre and more.',
